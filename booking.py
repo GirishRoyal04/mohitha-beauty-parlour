@@ -9,7 +9,13 @@ STEP = 15
 
 def available_slots(service, staff, day, interval=30):
     today = datetime.now(IST)
-    if day < today.date() or not (service.active and staff.active) or service not in staff.services:
+    if (
+        not service
+        or not staff
+        or day < today.date()
+        or not (service.active and staff.active)
+        or service not in staff.services
+    ):
         return []
     if Holiday.query.filter_by(branch_id=staff.branch_id, day=day).first():
         return []
@@ -30,6 +36,8 @@ def available_slots(service, staff, day, interval=30):
 
 def book(service, staff, day, start, **customer):
     """Returns the appointment, or None if the slot is no longer free."""
+    if not service or not staff:
+        return None
     if start not in available_slots(service, staff, day):
         return None
     appt = Appointment(service_id=service.id, staff_id=staff.id, branch_id=staff.branch_id,

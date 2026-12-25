@@ -70,14 +70,27 @@ def create_app(overrides=None):
             flash("Please complete all booking fields.", "error")
             return redirect("/#booking")
 
+        name = request.form.get("name", "").strip()
+        phone = request.form.get("phone", "").strip()
+        email = request.form.get("email", "").strip()
+        if not service or not staff:
+            flash("Please select a valid service and stylist.", "error")
+            return redirect("/#booking")
+        if not name or not phone or not email:
+            flash("Name, phone, and email are required to book.", "error")
+            return redirect("/#booking")
+        if len(name) > 100 or len(phone) > 20 or len(email) > 120:
+            flash("Please check the length of your contact details.", "error")
+            return redirect("/#booking")
+
         appointment = create_booking(
             service,
             staff,
             day,
             start,
-            name=request.form.get("name", "").strip(),
-            phone=request.form.get("phone", "").strip(),
-            email=request.form.get("email", "").strip(),
+            name=name,
+            phone=phone,
+            email=email,
             notes=request.form.get("notes", "").strip(),
         )
         if appointment is None:

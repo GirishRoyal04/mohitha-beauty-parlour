@@ -12,6 +12,5 @@ instance/
 *.sqlite
 *.sqlite3
 uploads/
-.vscode/
 .DS_Store
 Thumbs.db
