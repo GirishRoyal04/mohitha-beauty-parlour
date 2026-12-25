@@ -1,0 +1,26 @@
+# Python virtual environments
+.venv/
+venv/
+venv-1/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Private environment variables
+.env
+.env.*
+!.env.example
+
+# Local database and private uploads
+instance/
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+
+# Editor and operating system
+.vscode/
+.DS_Store
+Thumbs.db
