@@ -5,7 +5,7 @@ from datetime import datetime
 from flask import Flask, flash, redirect, render_template, request, send_from_directory
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from config import Config, DATA_DIR
+from config import Config, INSTANCE_DIR
 from extensions import db, csrf
 
 
@@ -23,7 +23,7 @@ def create_app(overrides=None):
             "%(asctime)s %(levelname)s %(name)s: %(message)s"
         ))
         app.logger.addHandler(handler)
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
     app.config["UPLOAD_FOLDER"].mkdir(parents=True, exist_ok=True)
     db.init_app(app)
     csrf.init_app(app)

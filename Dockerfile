@@ -6,7 +6,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 ENV PRODUCTION=1
-ENV DATA_DIR=/var/data
-RUN mkdir -p /var/data
 EXPOSE 8000
 CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "2", "--timeout", "120", "app:create_app()"]
